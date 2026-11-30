@@ -1,0 +1,13 @@
+# Coursework files that are not source code
+*.docx
+*.pdf
+COMMIT-PLAN.md
+SUBMISSION/
+
+# The Git working copy itself (built up from these source folders)
+fitforge/
+
+# Generated
+fitforge_flutter/screenshots/
+**/__pycache__/
+*.log
