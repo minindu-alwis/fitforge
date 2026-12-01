@@ -10,13 +10,13 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 function createApp() {
   const app = express();
-  app.set('trust proxy', 1); // Render puts the app behind one proxy; needed for rate limiting by IP
+  app.set('trust proxy', 1); // Vercel puts the app behind one proxy; needed for rate limiting by IP
   app.use(helmet());
   app.use(cors());
   app.use(express.json({ limit: '256kb' }));
   if (!env.isTest) app.use(morgan('dev'));
 
-  // Used by the app's connectivity check and by Render's health check.
+  // Used by the app's connectivity check and for checking a deployment.
   app.get('/health', (req, res) => {
     res.json({
       status: 'ok',
