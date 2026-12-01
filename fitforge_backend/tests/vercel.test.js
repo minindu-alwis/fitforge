@@ -25,6 +25,10 @@ after(async () => {
 });
 
 test('the Vercel handler connects on the first request, seeds the library and serves the API', async () => {
+  const root = await request(handler).get('/');
+  assert.equal(root.status, 200);
+  assert.equal(root.body.name, 'FitForge API');
+
   const health = await request(handler).get('/health');
   assert.equal(health.status, 200);
   assert.equal(health.body.database, 'connected');
