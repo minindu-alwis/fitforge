@@ -8,8 +8,13 @@ const env = {
   jwtSecret: process.env.JWT_SECRET || '',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '30d',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-  geminiTimeoutMs: Number(process.env.GEMINI_TIMEOUT_MS) || 25000,
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+  // Tried in order when the main model is busy (503/429). Comma-separated; empty disables fallback.
+  geminiFallbackModels: (process.env.GEMINI_FALLBACK_MODELS ?? 'gemini-3.6-flash,gemini-3-flash-preview,gemini-3.5-flash')
+    .split(',').map((m) => m.trim()).filter(Boolean),
+  // Longest wait for one Gemini call, and for the whole request including fallbacks.
+  geminiTimeoutMs: Number(process.env.GEMINI_TIMEOUT_MS) || 35000,
+  geminiDeadlineMs: Number(process.env.GEMINI_DEADLINE_MS) || 85000,
 };
 
 env.isTest = env.nodeEnv === 'test';
