@@ -26,6 +26,11 @@ function createApp() {
     });
   });
 
+  // A short description for anyone who opens the server address in a browser.
+  app.get('/', (req, res) => {
+    res.json({ name: 'FitForge API', version: '1.0.0', health: '/health', api: '/api/v1' });
+  });
+
   app.use('/api/v1', routes);
   app.use(notFound);
   app.use(errorHandler);
