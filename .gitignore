@@ -11,3 +11,6 @@ fitforge/
 fitforge_flutter/screenshots/
 **/__pycache__/
 *.log
+
+# Vercel CLI project link
+.vercel/

@@ -41,8 +41,8 @@ flutter drive --driver=test_driver/integration_test.dart --target=integration_te
 
 ```bash
 cd fitforge_flutter
-flutter build apk --release --dart-define=API_BASE_URL=https://<your-render-service>.onrender.com
+flutter build apk --release --dart-define=API_BASE_URL=https://<your-project>.vercel.app
 ```
 
 Release signing reads `android/key.properties` (not committed). Without it the build uses the debug key.
-See `fitforge_backend/README.md` for the API endpoints and deployment to Render + MongoDB Atlas.
+See `fitforge_backend/README.md` for the API endpoints and deployment to Vercel + MongoDB Atlas.
