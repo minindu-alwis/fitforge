@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Where the API lives. The default comes from `--dart-define=API_BASE_URL=...` at build time,
-/// and the user can override it on the login screen (useful for a local server during testing).
+/// In debug builds it can be overridden on the login screen (useful for a local server during testing).
+/// Release builds always use the build-time address, so the APK cannot be pointed somewhere else.
 class AppConfig {
   AppConfig(this._prefs);
 
@@ -12,7 +14,7 @@ class AppConfig {
   static const _baseUrlKey = 'api_base_url';
   static const _forceOfflineKey = 'force_offline';
 
-  String get baseUrl => _prefs.getString(_baseUrlKey) ?? buildTimeBaseUrl;
+  String get baseUrl => kReleaseMode ? buildTimeBaseUrl : (_prefs.getString(_baseUrlKey) ?? buildTimeBaseUrl);
 
   Future<void> setBaseUrl(String? url) async {
     final clean = url?.trim().replaceAll(RegExp(r'/+$'), '');
