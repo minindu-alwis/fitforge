@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -125,12 +126,15 @@ class _LoginScreenState extends State<LoginScreen> {
                               },
                         child: const Text('Create an account'),
                       ),
-                      const SizedBox(height: 20),
-                      TextButton.icon(
-                        onPressed: () => showServerDialog(context),
-                        icon: const Icon(Icons.dns_outlined, size: 18),
-                        label: const Text('Server settings'),
-                      ),
+                      // Only for testing against a local server; the release APK always uses the live API.
+                      if (kDebugMode) ...[
+                        const SizedBox(height: 20),
+                        TextButton.icon(
+                          onPressed: () => showServerDialog(context),
+                          icon: const Icon(Icons.dns_outlined, size: 18),
+                          label: const Text('Server settings'),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -161,7 +165,7 @@ class _Logo extends StatelessWidget {
       ]);
 }
 
-/// Lets the user point the app at another API server (for example a laptop on the same Wi-Fi).
+/// Debug builds only: points the app at another API server (for example a laptop on the same Wi-Fi).
 Future<void> showServerDialog(BuildContext context) async {
   final config = context.read<AppConfig>();
   final controller = TextEditingController(text: config.baseUrl);

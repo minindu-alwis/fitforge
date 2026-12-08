@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -214,12 +215,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => showSyncDetails(context),
                 ),
-                ListTile(
-                  leading: const Icon(Icons.dns_outlined),
-                  title: const Text('Server address'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => showServerDialog(context),
-                ),
+                if (kDebugMode)
+                  ListTile(
+                    leading: const Icon(Icons.dns_outlined),
+                    title: const Text('Server address'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => showServerDialog(context),
+                  ),
               ]),
             ),
             const SectionHeader('Account'),
